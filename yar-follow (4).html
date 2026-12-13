@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>یار فالو (Yar Follow) | تفکیک دقیق فالوورهای متقابل و فالو بک نداده</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f32;
+      --bg-card-hover: #1d2840;
+      --bg-input: #0f1624;
+      --border-color: #27344e;
+      --border-focus: #6366f1;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #4f46e5;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --info: #38bdf8;
+      --info-bg: rgba(56, 189, 248, 0.12);
+      --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(236, 72, 153, 0.07) 0%, transparent 35%);
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 24px 18px 64px; }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color); margin-bottom: 28px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--accent-gradient);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35); flex-shrink: 0;
+    }
+    .brand-logo svg { width: 28px; height: 28px; color: #fff; }
+    .brand-title h1 {
+      font-size: 1.55rem; font-weight: 800; letter-spacing: -0.3px;
+      background: linear-gradient(to left, #fff, #cbd5e1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-title p { font-size: 0.88rem; color: var(--text-secondary); }
+
+    .privacy-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399; padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+    }
+
+    .upload-section {
+      background: var(--bg-card); border: 2px dashed var(--border-color); border-radius: var(--radius-lg);
+      padding: 28px 20px; text-align: center; transition: all 0.25s ease; position: relative; margin-bottom: 24px;
+    }
+    .upload-section.dragover { border-color: var(--accent-primary); background: rgba(99, 102, 241, 0.08); transform: scale(1.005); }
+    .upload-icon {
+      width: 56px; height: 56px; margin: 0 auto 12px; background: rgba(99, 102, 241, 0.12);
+      color: #818cf8; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .upload-section h2 { font-size: 1.18rem; font-weight: 700; margin-bottom: 6px; }
+    .upload-section p { color: var(--text-secondary); font-size: 0.89rem; max-width: 700px; margin: 0 auto 18px; }
+    .upload-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm); font-family: inherit;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent;
+      transition: all 0.2s ease; text-decoration: none; user-select: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent-primary); color: #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-card-hover); border-color: #475569; }
+    .btn-success { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .btn-success:hover:not(:disabled) { background: rgba(16, 185, 129, 0.25); }
+    .btn-warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .btn-warning:hover:not(:disabled) { background: rgba(245, 158, 11, 0.25); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    .alert-box {
+      display: none; padding: 14px 18px; border-radius: var(--radius-md); margin-bottom: 20px;
+      font-size: 0.92rem; align-items: flex-start; gap: 12px; animation: fadeIn 0.25s ease;
+    }
+    .alert-box.show { display: flex; }
+    .alert-error { background: var(--danger-bg); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .alert-success { background: var(--success-bg); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .alert-info { background: var(--info-bg); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .stat-header { display: flex; align-items: center; justify-content: space-between; color: var(--text-secondary); font-size: 0.86rem; font-weight: 500; }
+    .stat-value { font-size: 1.85rem; font-weight: 800; color: var(--text-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 0.79rem; color: var(--text-muted); }
+    .stat-card.highlight-danger { border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(180deg, rgba(239, 68, 68, 0.09) 0%, var(--bg-card) 100%); }
+    .stat-card.highlight-danger .stat-value { color: #f87171; }
+    .stat-card.highlight-success { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, var(--bg-card) 100%); }
+    .stat-card.highlight-success .stat-value { color: #34d399; }
+    .stat-card.highlight-primary .stat-value { color: #818cf8; }
+
+    .main-list-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .list-switch-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.22s ease;
+    }
+
+    .list-switch-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #475569;
+    }
+
+    .list-switch-btn.active-not-back {
+      border-color: var(--danger);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), var(--bg-card));
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.16);
+    }
+
+    .list-switch-btn.active-mutual {
+      border-color: var(--success);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), var(--bg-card));
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.16);
+    }
+
+    .switch-title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .switch-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .switch-count-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-danger { background: var(--danger-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .pill-success { background: var(--success-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .progress-wrapper {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      padding: 16px 20px; margin-bottom: 20px;
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; gap: 10px; }
+    .progress-bar-bg { width: 100%; height: 9px; background: var(--bg-input); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--accent-gradient); border-radius: 999px; transition: width 0.35s ease; }
+
+    .toolbar {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      padding: 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .search-box { position: relative; flex: 1 1 260px; }
+    .search-box input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary);
+      padding: 10px 38px 10px 14px; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.92rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--border-focus); }
+    .search-box svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tab {
+      background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-secondary);
+      padding: 8px 14px; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .filter-tab.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+
+    select.control-select {
+      background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary);
+      padding: 8px 12px; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.85rem; outline: none; cursor: pointer;
+    }
+
+    .action-buttons-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border-color);
+      justify-content: space-between; align-items: center;
+    }
+    .action-cluster { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* کانتینر نتایج */
+    .results-container {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-lg);
+    }
+    .results-header-info {
+      padding: 14px 20px; background: rgba(15, 22, 36, 0.65); border-bottom: 1px solid var(--border-color);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--text-secondary);
+    }
+
+    /* جدول دسکتاپ */
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: right; }
+    th {
+      background: rgba(15, 22, 36, 0.85); color: var(--text-secondary); font-weight: 600; font-size: 0.84rem;
+      padding: 14px 18px; border-bottom: 1px solid var(--border-color); white-space: nowrap;
+    }
+    td { padding: 13px 18px; border-bottom: 1px solid rgba(39, 52, 78, 0.55); font-size: 0.92rem; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    tr.checked-row td { background: rgba(16, 185, 129, 0.04); }
+    tr.checked-row .username-handle { text-decoration: line-through; color: var(--text-muted); }
+
+    .user-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .avatar-circle {
+      width: 35px; height: 35px; border-radius: 50%;
+      background: linear-gradient(135deg, #334155, #1e293b);
+      border: 1px solid var(--border-color);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.86rem; color: #e2e8f0;
+      text-transform: uppercase; flex-shrink: 0;
+    }
+    .username-handle {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Segoe UI', Roboto, monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      display: inline-block;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .row-actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .check-label {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+      padding: 6px 12px; border-radius: var(--radius-sm); background: var(--bg-input);
+      border: 1px solid var(--border-color); transition: all 0.2s; font-size: 0.84rem; font-weight: 500;
+      white-space: nowrap;
+    }
+    .check-label:hover { border-color: var(--success); }
+    .check-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+    .check-label.is-checked { background: var(--success-bg); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    }
+    .badge-mutual { background: var(--success-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-not-back { background: var(--danger-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .profile-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-sm);
+      background: rgba(99, 102, 241, 0.14); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3);
+      text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: all 0.2s; white-space: nowrap;
+    }
+    .profile-link:hover { background: var(--accent-primary); color: #fff; }
+
+    .hide-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.1); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.25);
+      font-family: inherit; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .hide-btn:hover { background: rgba(239, 68, 68, 0.25); color: #fff; }
+
+    /* لیست کارتی موبایل بدون نیاز به اسکرول افقی */
+    .mobile-cards-list {
+      display: none;
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-user-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .mobile-user-card.checked-card {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.04);
+    }
+
+    .mobile-user-card.checked-card .username-handle {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .mobile-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-index-pill {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(39, 52, 78, 0.65);
+    }
+
+    .mobile-card-actions .profile-link,
+    .mobile-card-actions .hide-btn,
+    .mobile-card-actions .check-label {
+      justify-content: center;
+      width: 100%;
+      margin: 0;
+      padding: 8px 8px;
+      font-size: 0.8rem;
+    }
+
+    .mobile-card-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-card-check-row .check-label {
+      flex: 1;
+      justify-content: flex-start;
+      padding: 7px 10px;
+    }
+
+    .empty-state { padding: 50px 20px; text-align: center; color: var(--text-secondary); }
+    .empty-state svg { width: 52px; height: 52px; color: var(--text-muted); margin-bottom: 12px; }
+
+    .hidden { display: none !important; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      .container { padding: 16px 12px 52px; }
+      header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; }
+      .brand-title h1 { font-size: 1.32rem; }
+      .main-list-switcher { grid-template-columns: 1fr; gap: 10px; }
+      .list-switch-btn { padding: 13px 14px; }
+      .stat-value { font-size: 1.5rem; }
+      .toolbar { padding: 14px 12px; }
+      .table-responsive { display: none; }
+      .mobile-cards-list { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <polyline points="16 11 18 13 22 9"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>یار فالو (Yar Follow)</h1>
+          <p>تفکیک دقیق حساب‌های زنده به دو لیست: «فالو بک نداده» و «فالو متقابل (دو طرفه)»</p>
+        </div>
+      </div>
+
+      <div class="privacy-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        پردازش ۱۰۰٪ آفلاین و امن در مرورگر
+      </div>
+    </header>
+
+    <div id="alertBox" class="alert-box" role="alert">
+      <div id="alertIcon"></div>
+      <div id="alertMessage"></div>
+    </div>
+
+    <section id="dropZone" class="upload-section">
+      <div class="upload-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <h2>فایل ZIP رسمی اطلاعات اینستاگرام را انتخاب یا اینجا رها کنید</h2>
+      <p>
+        اکانت‌های دیلیت‌شده به‌طور خودکار حذف می‌شوند و حساب‌های زنده به دو لیست مجزا تفکیک می‌شوند: <strong>لیست ۱: فالو بک نداده‌ها</strong> و <strong>لیست ۲: فالو متقابل (دو طرفه)</strong>.
+      </p>
+      <div class="upload-actions">
+        <label for="zipFileInput" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          انتخاب فایل ZIP اینستاگرام
+        </label>
+        <input type="file" id="zipFileInput" accept=".zip,application/zip,application/x-zip-compressed" class="hidden" />
+      </div>
+      <div id="fileInfoLabel" style="margin-top: 12px; font-size: 0.84rem; color: #94a3b8;"></div>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card highlight-primary">
+          <div class="stat-header">
+            <span>کل دنبال‌شوندگان زنده (Following)</span>
+            <span>📤</span>
+          </div>
+          <div class="stat-value" id="statLiveFollowing">0</div>
+          <div class="stat-sub">پس از حذف اکانت‌های دیلیت‌شده (مجموع دو لیست زیر)</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span>کل دنبال‌کنندگان زنده (Followers)</span>
+            <span>📥</span>
+          </div>
+          <div class="stat-value" id="statLiveFollowers">0</div>
+          <div class="stat-sub">حساب‌های زنده‌ای که شما را دنبال می‌کنند</div>
+        </div>
+
+        <div class="stat-card highlight-danger">
+          <div class="stat-header">
+            <span>لیست ۱: فالو بک نداده‌اند</span>
+            <span>⚠️</span>
+          </div>
+          <div class="stat-value" id="statNotFollowingBack">0</div>
+          <div class="stat-sub">شما فالو دارید اما آن‌ها شما را فالو ندارند</div>
+        </div>
+
+        <div class="stat-card highlight-success">
+          <div class="stat-header">
+            <span>لیست ۲: فالو متقابل (دو طرفه)</span>
+            <span>🤝</span>
+          </div>
+          <div class="stat-value" id="statMutual">0</div>
+          <div class="stat-sub">هم شما فالو دارید و هم آن‌ها شما را فالو دارند</div>
+        </div>
+      </div>
+
+      <div class="main-list-switcher" role="tablist">
+        <button type="button" id="tabNotBackBtn" class="list-switch-btn active-not-back" role="tab" aria-selected="true">
+          <div>
+            <span class="switch-title">لیست ۱: کسانی که منو فالو نکردن</span>
+            <span class="switch-desc">اکانت‌های زنده‌ای که شما فالو کرده‌اید ولی در فالوورهای شما نیستند</span>
+          </div>
+          <span class="switch-count-pill pill-danger" id="pillNotBackCount">0</span>
+        </button>
+
+        <button type="button" id="tabMutualBtn" class="list-switch-btn" role="tab" aria-selected="false">
+          <div>
+            <span class="switch-title">لیست ۲: فالو متقابل (دو طرفه)</span>
+            <span class="switch-desc">اکانت‌های زنده‌ای که هم شما فالوشون کردید و هم اونا شما رو فالو کردن</span>
+          </div>
+          <span class="switch-count-pill pill-success" id="pillMutualCount">0</span>
+        </button>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-top">
+          <span id="progressLabelTitle">پیشرفت بررسی لیست فعلی</span>
+          <strong id="progressPercentText">0٪ (0 از 0)</strong>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="جست‌وجوی نام کاربری در این لیست..." />
+          </div>
+
+          <div class="filter-group" role="group">
+            <button type="button" class="filter-tab active" data-filter="all">همه (<span id="countAllTab">0</span>)</button>
+            <button type="button" class="filter-tab" data-filter="unchecked">بررسی‌نشده (<span id="countUncheckedTab">0</span>)</button>
+            <button type="button" class="filter-tab" data-filter="checked">بررسی‌شده (<span id="countCheckedTab">0</span>)</button>
+          </div>
+
+          <div>
+            <select id="sortSelect" class="control-select" aria-label="مرتب‌سازی">
+              <option value="asc">مرتب‌سازی الفبایی (A → Z)</option>
+              <option value="desc">مرتب‌سازی معکوس (Z → A)</option>
+              <option value="unchecked_first">ابتدا بررسی‌نشده‌ها</option>
+              <option value="checked_first">ابتدا بررسی‌شده‌ها</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-buttons-bar">
+          <div class="action-cluster">
+            <button type="button" id="exportCurrentCsvBtn" class="btn btn-success btn-sm">
+              خروجی CSV همین لیست
+            </button>
+
+            <button type="button" id="exportBothCsvBtn" class="btn btn-primary btn-sm">
+              خروجی CSV کامل (هر دو لیست تفکیک‌شده)
+            </button>
+
+            <button type="button" id="backupBtn" class="btn btn-secondary btn-sm">
+              نسخه پشتیبان (JSON)
+            </button>
+
+            <label for="restoreInput" class="btn btn-secondary btn-sm" style="margin:0;">
+              بازیابی پشتیبان
+            </label>
+            <input type="file" id="restoreInput" accept=".json,application/json" class="hidden" />
+          </div>
+
+          <div class="action-cluster">
+            <button type="button" id="openBatchBtn" class="btn btn-warning btn-sm" title="باز کردن ۵ پروفایل بررسی‌نشده اول در تب‌های جدید برای تشخیص سریع اکانت‌های دی‌اکتیو">
+              باز کردن ۵ پروفایل اول (تست سریع)
+            </button>
+
+            <button type="button" id="restoreHiddenBtn" class="btn btn-secondary btn-sm hidden">
+              بازگردانی دیلیت‌شده‌های حذف‌شده (<span id="hiddenCountSpan">0</span>)
+            </button>
+
+            <button type="button" id="clearDataBtn" class="btn btn-danger btn-sm">
+              پاک کردن اطلاعات
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-container">
+        <div class="results-header-info">
+          <span id="visibleSummaryText">در حال نمایش 0 نتیجه</span>
+          <span id="filteredDeletedInfo" style="color: #94a3b8; font-size: 0.82rem;"></span>
+        </div>
+
+        <!-- نمای جدولی در دسکتاپ -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 64px;">ردیف</th>
+                <th>نام کاربری</th>
+                <th>نوع ارتباط</th>
+                <th>لینک پروفایل و مدیریت اکانت</th>
+                <th style="width: 155px;">وضعیت بررسی</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- نمای کارتی یکپارچه در موبایل (بدون نیاز به کشیدن افقی) -->
+        <div id="mobileCardsList" class="mobile-cards-list"></div>
+
+        <div id="emptyResultsBox" class="empty-state hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 15s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+          <h3 id="emptyResultsTitle">موردی برای نمایش وجود ندارد</h3>
+          <p id="emptyResultsDesc">عبارت جست‌وجو یا فیلتر انتخاب‌شده را تغییر دهید.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        DATASET: 'yar_follow_dataset_v5',
+        CHECKED_MAP: 'yar_follow_checked_v5',
+        HIDDEN_DELETED_MAP: 'yar_follow_hidden_deleted_v5'
+      };
+
+      const state = {
+        rawFollowing: [],
+        rawFollowers: [],
+        autoFilteredDeleted: 0,
+        hiddenDeletedMap: {},
+        checkedMap: {},
+        activeMainList: 'not_back',
+        searchQuery: '',
+        filterMode: 'all',
+        sortMode: 'asc',
+        sourceFileName: '',
+        lastUpdated: null
+      };
+
+      const el = {
+        dropZone: document.getElementById('dropZone'),
+        zipFileInput: document.getElementById('zipFileInput'),
+        fileInfoLabel: document.getElementById('fileInfoLabel'),
+        alertBox: document.getElementById('alertBox'),
+        alertIcon: document.getElementById('alertIcon'),
+        alertMessage: document.getElementById('alertMessage'),
+        dashboardSection: document.getElementById('dashboardSection'),
+        statLiveFollowing: document.getElementById('statLiveFollowing'),
+        statLiveFollowers: document.getElementById('statLiveFollowers'),
+        statNotFollowingBack: document.getElementById('statNotFollowingBack'),
+        statMutual: document.getElementById('statMutual'),
+        tabNotBackBtn: document.getElementById('tabNotBackBtn'),
+        tabMutualBtn: document.getElementById('tabMutualBtn'),
+        pillNotBackCount: document.getElementById('pillNotBackCount'),
+        pillMutualCount: document.getElementById('pillMutualCount'),
+        progressLabelTitle: document.getElementById('progressLabelTitle'),
+        progressPercentText: document.getElementById('progressPercentText'),
+        progressBarFill: document.getElementById('progressBarFill'),
+        searchInput: document.getElementById('searchInput'),
+        filterTabs: document.querySelectorAll('.filter-tab'),
+        countAllTab: document.getElementById('countAllTab'),
+        countUncheckedTab: document.getElementById('countUncheckedTab'),
+        countCheckedTab: document.getElementById('countCheckedTab'),
+        sortSelect: document.getElementById('sortSelect'),
+        exportCurrentCsvBtn: document.getElementById('exportCurrentCsvBtn'),
+        exportBothCsvBtn: document.getElementById('exportBothCsvBtn'),
+        backupBtn: document.getElementById('backupBtn'),
+        restoreInput: document.getElementById('restoreInput'),
+        openBatchBtn: document.getElementById('openBatchBtn'),
+        restoreHiddenBtn: document.getElementById('restoreHiddenBtn'),
+        hiddenCountSpan: document.getElementById('hiddenCountSpan'),
+        clearDataBtn: document.getElementById('clearDataBtn'),
+        visibleSummaryText: document.getElementById('visibleSummaryText'),
+        filteredDeletedInfo: document.getElementById('filteredDeletedInfo'),
+        resultsTableBody: document.getElementById('resultsTableBody'),
+        mobileCardsList: document.getElementById('mobileCardsList'),
+        emptyResultsBox: document.getElementById('emptyResultsBox'),
+        emptyResultsTitle: document.getElementById('emptyResultsTitle'),
+        emptyResultsDesc: document.getElementById('emptyResultsDesc')
+      };
+
+      function showAlert(type, message) {
+        el.alertBox.className = 'alert-box show';
+        if (type === 'error') {
+          el.alertBox.classList.add('alert-error');
+          el.alertIcon.textContent = '❌';
+        } else if (type === 'success') {
+          el.alertBox.classList.add('alert-success');
+          el.alertIcon.textContent = '✅';
+        } else {
+          el.alertBox.classList.add('alert-info');
+          el.alertIcon.textContent = 'ℹ️';
+        }
+        el.alertMessage.textContent = message;
+      }
+
+      function hideAlert() {
+        el.alertBox.className = 'alert-box';
+      }
+
+      function normalizeAndValidateUsername(raw) {
+        if (typeof raw !== 'string') return null;
+        let cleaned = raw.trim().toLowerCase();
+
+        if (cleaned.startsWith('http://') || cleaned.startsWith('https://')) {
+          try {
+            const urlObj = new URL(cleaned);
+            const parts = urlObj.pathname.split('/').filter(Boolean);
+            if (parts.length > 0 && parts[0] !== '_u') {
+              cleaned = parts[0].toLowerCase();
+            } else if (parts.length > 1 && parts[0] === '_u') {
+              cleaned = parts[1].toLowerCase();
+            } else {
+              return null;
+            }
+          } catch (e) {
+            return null;
+          }
+        }
+
+        if (cleaned.startsWith('@')) cleaned = cleaned.slice(1).trim();
+        if (!cleaned) return null;
+
+        const invalidLabels = new Set([
+          'instagram user', 'instagram_user', 'instagrammer',
+          'deleted account', 'deleted_account', 'deleted user',
+          'deactivated account', 'user not found', 'unknown',
+          'null', 'undefined', 'none', '__deleted__'
+        ]);
+
+        if (invalidLabels.has(cleaned)) return null;
+        if (
+          cleaned.includes('instagram user') ||
+          cleaned.includes('deleted account') ||
+          cleaned.startsWith('__deleted') ||
+          cleaned.includes('instagrammer')
+        ) {
+          return null;
+        }
+
+        const igUsernameRegex = /^[a-z0-9._]{1,30}$/;
+        if (!igUsernameRegex.test(cleaned)) return null;
+
+        return cleaned;
+      }
+
+      function extractUsernamesFromJsonData(jsonData) {
+        const validSet = new Set();
+        let invalidRecords = 0;
+
+        function inspectEntry(item) {
+          if (!item || typeof item !== 'object') return;
+
+          if (Array.isArray(item.string_list_data)) {
+            if (item.string_list_data.length === 0) {
+              invalidRecords++;
+              return;
+            }
+
+            for (const sub of item.string_list_data) {
+              if (!sub || typeof sub !== 'object') continue;
+
+              if (typeof sub.href === 'string') {
+                const h = sub.href.trim().toLowerCase();
+                if (h === '' || h === 'https://www.instagram.com' || h === 'https://www.instagram.com/') {
+                  invalidRecords++;
+                  continue;
+                }
+              }
+
+              const candidate = sub.value || item.title || sub.href;
+              const normalized = normalizeAndValidateUsername(candidate);
+              if (normalized) validSet.add(normalized);
+              else invalidRecords++;
+            }
+            return;
+          }
+
+          if (typeof item.username === 'string' || typeof item.value === 'string') {
+            const candidate = item.username || item.value;
+            const normalized = normalizeAndValidateUsername(candidate);
+            if (normalized) validSet.add(normalized);
+            else invalidRecords++;
+            return;
+          }
+
+          if (Array.isArray(item)) {
+            for (const element of item) inspectEntry(element);
+          } else {
+            for (const key of Object.keys(item)) {
+              const val = item[key];
+              if (Array.isArray(val) || (val && typeof val === 'object')) {
+                inspectEntry(val);
+              }
+            }
+          }
+        }
+
+        inspectEntry(jsonData);
+        return { usernames: validSet, invalidCount: invalidRecords };
+      }
+
+      function getComputedLiveLists() {
+        const liveFollowing = state.rawFollowing.filter(u => !state.hiddenDeletedMap[u]);
+        const liveFollowers = state.rawFollowers.filter(u => !state.hiddenDeletedMap[u]);
+
+        const followersSet = new Set(liveFollowers);
+        const notFollowingBack = [];
+        const mutual = [];
+
+        for (const user of liveFollowing) {
+          if (followersSet.has(user)) {
+            mutual.push(user);
+          } else {
+            notFollowingBack.push(user);
+          }
+        }
+
+        notFollowingBack.sort((a, b) => a.localeCompare(b));
+        mutual.sort((a, b) => a.localeCompare(b));
+
+        return {
+          liveFollowing,
+          liveFollowers,
+          notFollowingBack,
+          mutual
+        };
+      }
+
+      async function processInstagramZipFile(file) {
+        hideAlert();
+        if (!file) return;
+
+        if (typeof JSZip === 'undefined') {
+          showAlert('error', 'کتابخانه پردازش ZIP بارگذاری نشده است. لطفاً صفحه را رفرش کنید.');
+          return;
+        }
+
+        if (!file.name.toLowerCase().endsWith('.zip')) {
+          showAlert('error', 'لطفاً فایل ZIP رسمی اینستاگرام را انتخاب کنید.');
+          return;
+        }
+
+        el.fileInfoLabel.textContent = `در حال خواندن و تفکیک فایل «${file.name}»...`;
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const zip = await JSZip.loadAsync(arrayBuffer);
+
+          const followerFiles = [];
+          const followingFiles = [];
+
+          zip.forEach((relativePath, zipEntry) => {
+            if (zipEntry.dir) return;
+            const pathLower = relativePath.toLowerCase();
+            if (!pathLower.endsWith('.json')) return;
+
+            const fileName = pathLower.split('/').pop();
+            if (/^followers(_\d+)?\.json$/.test(fileName)) {
+              followerFiles.push(zipEntry);
+            } else if (/^following(_\d+)?\.json$/.test(fileName)) {
+              followingFiles.push(zipEntry);
+            }
+          });
+
+          if (followingFiles.length === 0 || followerFiles.length === 0) {
+            el.fileInfoLabel.textContent = '';
+            showAlert('error', 'فایل‌های following.json یا followers_1.json در این ZIP پیدا نشدند.');
+            return;
+          }
+
+          const allFollowingSet = new Set();
+          const allFollowersSet = new Set();
+          let totalInvalid = 0;
+
+          for (const entry of followingFiles) {
+            const parsed = JSON.parse(await entry.async('string'));
+            const { usernames, invalidCount } = extractUsernamesFromJsonData(parsed);
+            usernames.forEach(u => allFollowingSet.add(u));
+            totalInvalid += invalidCount;
+          }
+
+          for (const entry of followerFiles) {
+            const parsed = JSON.parse(await entry.async('string'));
+            const { usernames, invalidCount } = extractUsernamesFromJsonData(parsed);
+            usernames.forEach(u => allFollowersSet.add(u));
+            totalInvalid += invalidCount;
+          }
+
+          state.rawFollowing = Array.from(allFollowingSet);
+          state.rawFollowers = Array.from(allFollowersSet);
+          state.autoFilteredDeleted = totalInvalid;
+          state.sourceFileName = file.name;
+          state.lastUpdated = new Date().toLocaleString('fa-IR');
+
+          saveDatasetToStorage();
+          renderAll();
+
+          const { liveFollowing, notFollowingBack, mutual } = getComputedLiveLists();
+          el.fileInfoLabel.textContent = `فایل پردازش‌شده: ${file.name}`;
+          showAlert(
+            'success',
+            `تفکیک انجام شد! از ${liveFollowing.length.toLocaleString('fa-IR')} دنبال‌شونده زنده: ${mutual.length.toLocaleString('fa-IR')} نفر فالو متقابل (دو طرفه) و ${notFollowingBack.length.toLocaleString('fa-IR')} نفر فالو بک نداده‌اند.`
+          );
+        } catch (err) {
+          console.error(err);
+          el.fileInfoLabel.textContent = '';
+          showAlert('error', `خطا در پردازش فایل ZIP: ${err.message || 'فایل نامعتبر است.'}`);
+        }
+      }
+
+      function saveDatasetToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.DATASET, JSON.stringify({
+            rawFollowing: state.rawFollowing,
+            rawFollowers: state.rawFollowers,
+            autoFilteredDeleted: state.autoFilteredDeleted,
+            sourceFileName: state.sourceFileName,
+            lastUpdated: state.lastUpdated
+          }));
+        } catch (e) {}
+      }
+
+      function saveCheckedMapToStorage() {
+        try { localStorage.setItem(STORAGE_KEYS.CHECKED_MAP, JSON.stringify(state.checkedMap)); } catch (e) {}
+      }
+
+      function saveHiddenDeletedMapToStorage() {
+        try { localStorage.setItem(STORAGE_KEYS.HIDDEN_DELETED_MAP, JSON.stringify(state.hiddenDeletedMap)); } catch (e) {}
+      }
+
+      function loadFromStorage() {
+        try {
+          const savedChecked = localStorage.getItem(STORAGE_KEYS.CHECKED_MAP);
+          if (savedChecked) state.checkedMap = JSON.parse(savedChecked) || {};
+
+          const savedHidden = localStorage.getItem(STORAGE_KEYS.HIDDEN_DELETED_MAP);
+          if (savedHidden) state.hiddenDeletedMap = JSON.parse(savedHidden) || {};
+
+          const savedDataset = localStorage.getItem(STORAGE_KEYS.DATASET);
+          if (savedDataset) {
+            const parsed = JSON.parse(savedDataset);
+            if (parsed && Array.isArray(parsed.rawFollowing)) {
+              state.rawFollowing = parsed.rawFollowing || [];
+              state.rawFollowers = parsed.rawFollowers || [];
+              state.autoFilteredDeleted = parsed.autoFilteredDeleted || 0;
+              state.sourceFileName = parsed.sourceFileName || '';
+              state.lastUpdated = parsed.lastUpdated || null;
+
+              if (state.rawFollowing.length > 0 || state.rawFollowers.length > 0) {
+                el.fileInfoLabel.textContent = `آخرین داده ذخیره‌شده: ${state.sourceFileName} (${state.lastUpdated || ''})`;
+                renderAll();
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getCurrentActiveListArray() {
+        const { notFollowingBack, mutual } = getComputedLiveLists();
+        return state.activeMainList === 'mutual' ? mutual : notFollowingBack;
+      }
+
+      function getFilteredAndSortedUsers() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const baseList = getCurrentActiveListArray();
+
+        let list = baseList.filter((username) => {
+          if (query && !username.includes(query)) return false;
+          const isChecked = Boolean(state.checkedMap[username]);
+          if (state.filterMode === 'checked' && !isChecked) return false;
+          if (state.filterMode === 'unchecked' && isChecked) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortMode === 'asc') return a.localeCompare(b);
+          if (state.sortMode === 'desc') return b.localeCompare(a);
+          if (state.sortMode === 'unchecked_first') {
+            return (state.checkedMap[a] ? 1 : 0) - (state.checkedMap[b] ? 1 : 0) || a.localeCompare(b);
+          }
+          if (state.sortMode === 'checked_first') {
+            return (state.checkedMap[b] ? 1 : 0) - (state.checkedMap[a] ? 1 : 0) || a.localeCompare(b);
+          }
+          return 0;
+        });
+
+        return list;
+      }
+
+      function createCheckControl(username, isChecked) {
+        const label = document.createElement('label');
+        label.className = `check-label ${isChecked ? 'is-checked' : ''}`;
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = isChecked;
+        checkbox.addEventListener('change', () => {
+          if (checkbox.checked) state.checkedMap[username] = true;
+          else delete state.checkedMap[username];
+          saveCheckedMapToStorage();
+          renderAll();
+        });
+
+        const checkText = document.createElement('span');
+        checkText.textContent = 'بررسی شد';
+
+        label.appendChild(checkbox);
+        label.appendChild(checkText);
+        return label;
+      }
+
+      function createProfileLinkControl(username) {
+        const profileUrl = `https://www.instagram.com/${encodeURIComponent(username)}/`;
+        const link = document.createElement('a');
+        link.href = profileUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'profile-link';
+        link.innerHTML = `
+          <span>مشاهده پروفایل</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        `;
+        return link;
+      }
+
+      function createHideDeletedControl(username) {
+        const hideBtn = document.createElement('button');
+        hideBtn.type = 'button';
+        hideBtn.className = 'hide-btn';
+        hideBtn.title = 'اگر این اکانت دیلیت یا دی‌اکتیو شده، از آمار زنده و لیست‌ها حذفش کن';
+        hideBtn.textContent = 'حذف دیلیت‌شده';
+        hideBtn.addEventListener('click', () => {
+          state.hiddenDeletedMap[username] = true;
+          saveHiddenDeletedMapToStorage();
+          renderAll();
+        });
+        return hideBtn;
+      }
+
+      function renderAll() {
+        el.dashboardSection.classList.remove('hidden');
+
+        const { liveFollowing, liveFollowers, notFollowingBack, mutual } = getComputedLiveLists();
+
+        el.statLiveFollowing.textContent = liveFollowing.length.toLocaleString('fa-IR');
+        el.statLiveFollowers.textContent = liveFollowers.length.toLocaleString('fa-IR');
+        el.statNotFollowingBack.textContent = notFollowingBack.length.toLocaleString('fa-IR');
+        el.statMutual.textContent = mutual.length.toLocaleString('fa-IR');
+
+        el.pillNotBackCount.textContent = notFollowingBack.length.toLocaleString('fa-IR');
+        el.pillMutualCount.textContent = mutual.length.toLocaleString('fa-IR');
+
+        if (state.activeMainList === 'not_back') {
+          el.tabNotBackBtn.className = 'list-switch-btn active-not-back';
+          el.tabNotBackBtn.setAttribute('aria-selected', 'true');
+          el.tabMutualBtn.className = 'list-switch-btn';
+          el.tabMutualBtn.setAttribute('aria-selected', 'false');
+          el.progressLabelTitle.textContent = 'پیشرفت بررسی لیست ۱ (کسانی که فالو بک نداده‌اند)';
+        } else {
+          el.tabMutualBtn.className = 'list-switch-btn active-mutual';
+          el.tabMutualBtn.setAttribute('aria-selected', 'true');
+          el.tabNotBackBtn.className = 'list-switch-btn';
+          el.tabNotBackBtn.setAttribute('aria-selected', 'false');
+          el.progressLabelTitle.textContent = 'پیشرفت بررسی لیست ۲ (فالو متقابل / دو طرفه)';
+        }
+
+        const currentBaseList = getCurrentActiveListArray();
+        const totalInList = currentBaseList.length;
+
+        let checkedCount = 0;
+        for (const u of currentBaseList) {
+          if (state.checkedMap[u]) checkedCount++;
+        }
+        const uncheckedCount = totalInList - checkedCount;
+
+        el.countAllTab.textContent = totalInList.toLocaleString('fa-IR');
+        el.countUncheckedTab.textContent = uncheckedCount.toLocaleString('fa-IR');
+        el.countCheckedTab.textContent = checkedCount.toLocaleString('fa-IR');
+
+        const percent = totalInList > 0 ? Math.round((checkedCount / totalInList) * 100) : 0;
+        el.progressPercentText.textContent = `${percent.toLocaleString('fa-IR')}٪ (${checkedCount.toLocaleString('fa-IR')} از ${totalInList.toLocaleString('fa-IR')})`;
+        el.progressBarFill.style.width = `${percent}%`;
+
+        const manualHiddenCount = Object.keys(state.hiddenDeletedMap).length;
+        if (manualHiddenCount > 0) {
+          el.restoreHiddenBtn.classList.remove('hidden');
+          el.hiddenCountSpan.textContent = manualHiddenCount.toLocaleString('fa-IR');
+        } else {
+          el.restoreHiddenBtn.classList.add('hidden');
+        }
+
+        const totalFilteredOut = state.autoFilteredDeleted + manualHiddenCount;
+        if (totalFilteredOut > 0) {
+          el.filteredDeletedInfo.textContent = `${totalFilteredOut.toLocaleString('fa-IR')} حساب دیلیت‌شده از آمار و لیست‌ها حذف شده است`;
+        } else {
+          el.filteredDeletedInfo.textContent = '';
+        }
+
+        const visibleList = getFilteredAndSortedUsers();
+        const listNameFa = state.activeMainList === 'mutual' ? 'فالو متقابل (دو طرفه)' : 'فالو بک نداده';
+        el.visibleSummaryText.textContent = `نمایش ${visibleList.length.toLocaleString('fa-IR')} حساب از مجموع ${totalInList.toLocaleString('fa-IR')} نفر در لیست «${listNameFa}»`;
+
+        el.resultsTableBody.innerHTML = '';
+        el.mobileCardsList.innerHTML = '';
+
+        if (visibleList.length === 0) {
+          el.emptyResultsBox.classList.remove('hidden');
+          el.emptyResultsTitle.textContent = 'موردی در این نمای فیلترشده وجود ندارد';
+          el.emptyResultsDesc.textContent = 'عبارت جست‌وجو یا فیلتر «همه / بررسی‌نشده / بررسی‌شده» را بررسی کنید.';
+          return;
+        }
+
+        el.emptyResultsBox.classList.add('hidden');
+        const tableFragment = document.createDocumentFragment();
+        const mobileFragment = document.createDocumentFragment();
+
+        visibleList.forEach((username, idx) => {
+          const isChecked = Boolean(state.checkedMap[username]);
+          const rowNumFa = (idx + 1).toLocaleString('fa-IR');
+
+          // --- ردیف جدول دسکتاپ ---
+          const tr = document.createElement('tr');
+          if (isChecked) tr.classList.add('checked-row');
+
+          const tdIndex = document.createElement('td');
+          tdIndex.textContent = rowNumFa;
+          tdIndex.style.color = 'var(--text-muted)';
+
+          const tdUser = document.createElement('td');
+          const userWrap = document.createElement('div');
+          userWrap.className = 'user-identity';
+
+          const avatar = document.createElement('div');
+          avatar.className = 'avatar-circle';
+          avatar.textContent = username.charAt(0);
+
+          const usernameSpan = document.createElement('span');
+          usernameSpan.className = 'username-handle';
+          usernameSpan.textContent = `@${username}`;
+
+          userWrap.appendChild(avatar);
+          userWrap.appendChild(usernameSpan);
+          tdUser.appendChild(userWrap);
+
+          const tdRelation = document.createElement('td');
+          const badge = document.createElement('span');
+          if (state.activeMainList === 'mutual') {
+            badge.className = 'badge badge-mutual';
+            badge.textContent = 'فالو متقابل (دو طرفه)';
+          } else {
+            badge.className = 'badge badge-not-back';
+            badge.textContent = 'فالو بک نداده';
+          }
+          tdRelation.appendChild(badge);
+
+          const tdLink = document.createElement('td');
+          const actionsGroup = document.createElement('div');
+          actionsGroup.className = 'row-actions-group';
+          actionsGroup.appendChild(createProfileLinkControl(username));
+          actionsGroup.appendChild(createHideDeletedControl(username));
+          tdLink.appendChild(actionsGroup);
+
+          const tdCheck = document.createElement('td');
+          tdCheck.appendChild(createCheckControl(username, isChecked));
+
+          tr.appendChild(tdIndex);
+          tr.appendChild(tdUser);
+          tr.appendChild(tdRelation);
+          tr.appendChild(tdLink);
+          tr.appendChild(tdCheck);
+          tableFragment.appendChild(tr);
+
+          // --- کارت موبایل (تمام دکمه‌ها و چک‌باکس در عرض صفحه جا می‌شوند) ---
+          const card = document.createElement('div');
+          card.className = `mobile-user-card ${isChecked ? 'checked-card' : ''}`;
+
+          const cardTop = document.createElement('div');
+          cardTop.className = 'mobile-card-top';
+
+          const mUserWrap = document.createElement('div');
+          mUserWrap.className = 'user-identity';
+
+          const mAvatar = document.createElement('div');
+          mAvatar.className = 'avatar-circle';
+          mAvatar.textContent = username.charAt(0);
+
+          const mUsernameSpan = document.createElement('span');
+          mUsernameSpan.className = 'username-handle';
+          mUsernameSpan.textContent = `@${username}`;
+
+          mUserWrap.appendChild(mAvatar);
+          mUserWrap.appendChild(mUsernameSpan);
+
+          const mIndex = document.createElement('span');
+          mIndex.className = 'mobile-index-pill';
+          mIndex.textContent = `#${rowNumFa}`;
+
+          cardTop.appendChild(mUserWrap);
+          cardTop.appendChild(mIndex);
+
+          const mCheckRow = document.createElement('div');
+          mCheckRow.className = 'mobile-card-check-row';
+          mCheckRow.appendChild(createCheckControl(username, isChecked));
+
+          const mBadge = document.createElement('span');
+          if (state.activeMainList === 'mutual') {
+            mBadge.className = 'badge badge-mutual';
+            mBadge.textContent = 'متقابل';
+          } else {
+            mBadge.className = 'badge badge-not-back';
+            mBadge.textContent = 'فالو بک نداده';
+          }
+          mCheckRow.appendChild(mBadge);
+
+          const mActions = document.createElement('div');
+          mActions.className = 'mobile-card-actions';
+          mActions.appendChild(createProfileLinkControl(username));
+          mActions.appendChild(createHideDeletedControl(username));
+
+          card.appendChild(cardTop);
+          card.appendChild(mCheckRow);
+          card.appendChild(mActions);
+          mobileFragment.appendChild(card);
+        });
+
+        el.resultsTableBody.appendChild(tableFragment);
+        el.mobileCardsList.appendChild(mobileFragment);
+      }
+
+      function openFirstFiveBatch() {
+        const uncheckedVisible = getFilteredAndSortedUsers().filter(u => !state.checkedMap[u]).slice(0, 5);
+        if (uncheckedVisible.length === 0) {
+          showAlert('info', 'حساب بررسی‌نشده‌ای در این لیست باقی نمانده است.');
+          return;
+        }
+        uncheckedVisible.forEach(username => {
+          window.open(`https://www.instagram.com/${encodeURIComponent(username)}/`, '_blank', 'noopener,noreferrer');
+        });
+        showAlert('info', `${uncheckedVisible.length} پروفایل اول در تب‌های جدید باز شدند. اگر مرورگر جلوی باز شدن تب‌ها را گرفت، باز شدن پاپ‌آپ را برای این صفحه مجاز کنید.`);
+      }
+
+      function exportCurrentListCsv() {
+        const list = getCurrentActiveListArray();
+        if (list.length === 0) {
+          showAlert('error', 'داده‌ای برای خروجی گرفتن وجود ندارد.');
+          return;
+        }
+        const relationLabel = state.activeMainList === 'mutual' ? 'فالو متقابل (دو طرفه)' : 'فالو بک نداده';
+        const fileSlug = state.activeMainList === 'mutual' ? 'mutual-followers' : 'not-following-back';
+
+        const headers = ['نام کاربری', 'نوع ارتباط', 'لینک مستقیم پروفایل', 'وضعیت بررسی'];
+        const rows = [headers.join(',')];
+
+        list.forEach((username) => {
+          const url = `https://www.instagram.com/${username}/`;
+          const checkedLabel = state.checkedMap[username] ? 'بررسی‌شده' : 'بررسی‌نشده';
+          rows.push([username, relationLabel, url, checkedLabel].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+
+        downloadCsvBlob(rows.join('\n'), `yar-follow-${fileSlug}-${new Date().toISOString().slice(0, 10)}.csv`);
+        showAlert('success', `فایل CSV مربوط به لیست «${relationLabel}» دانلود شد.`);
+      }
+
+      function exportBothListsCsv() {
+        const { notFollowingBack, mutual } = getComputedLiveLists();
+        if (notFollowingBack.length === 0 && mutual.length === 0) {
+          showAlert('error', 'داده‌ای برای خروجی گرفتن وجود ندارد.');
+          return;
+        }
+
+        const headers = ['نام کاربری', 'نوع ارتباط', 'لینک مستقیم پروفایل', 'وضعیت بررسی'];
+        const rows = [headers.join(',')];
+
+        notFollowingBack.forEach((username) => {
+          const url = `https://www.instagram.com/${username}/`;
+          const checkedLabel = state.checkedMap[username] ? 'بررسی‌شده' : 'بررسی‌نشده';
+          rows.push([username, 'فالو بک نداده', url, checkedLabel].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+
+        mutual.forEach((username) => {
+          const url = `https://www.instagram.com/${username}/`;
+          const checkedLabel = state.checkedMap[username] ? 'بررسی‌شده' : 'بررسی‌نشده';
+          rows.push([username, 'فالو متقابل (دو طرفه)', url, checkedLabel].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+
+        downloadCsvBlob(rows.join('\n'), `yar-follow-all-live-lists-${new Date().toISOString().slice(0, 10)}.csv`);
+        showAlert('success', 'فایل CSV کامل شامل هر دو لیست تفکیک‌شده دانلود شد.');
+      }
+
+      function downloadCsvBlob(csvText, filename) {
+        const blob = new Blob(['\uFEFF' + csvText], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function downloadBackup() {
+        const payload = {
+          app: 'Yar Follow',
+          version: 5,
+          exportedAt: new Date().toISOString(),
+          checkedMap: state.checkedMap,
+          hiddenDeletedMap: state.hiddenDeletedMap
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `yar-follow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showAlert('success', 'نسخه پشتیبان JSON با موفقیت دانلود شد.');
+      }
+
+      async function restoreBackup(file) {
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (!data || typeof data.checkedMap !== 'object') {
+            showAlert('error', 'فایل پشتیبان معتبر نیست.');
+            return;
+          }
+          state.checkedMap = { ...state.checkedMap, ...data.checkedMap };
+          if (data.hiddenDeletedMap) state.hiddenDeletedMap = { ...state.hiddenDeletedMap, ...data.hiddenDeletedMap };
+          saveCheckedMapToStorage();
+          saveHiddenDeletedMapToStorage();
+          renderAll();
+          showAlert('success', 'نسخه پشتیبان بازیابی شد.');
+        } catch (e) {
+          showAlert('error', 'خطا در خواندن فایل پشتیبان.');
+        }
+      }
+
+      function clearAllData() {
+        if (!window.confirm('آیا مطمئن هستید که می‌خواهید تمام اطلاعات ذخیره‌شده را پاک کنید؟')) return;
+        Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+        state.rawFollowing = [];
+        state.rawFollowers = [];
+        state.autoFilteredDeleted = 0;
+        state.checkedMap = {};
+        state.hiddenDeletedMap = {};
+        state.sourceFileName = '';
+        state.lastUpdated = null;
+        el.dashboardSection.classList.add('hidden');
+        el.fileInfoLabel.textContent = '';
+        el.zipFileInput.value = '';
+        showAlert('success', 'تمام اطلاعات پاک شدند.');
+      }
+
+      el.zipFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) processInstagramZipFile(e.target.files[0]);
+      });
+
+      el.dropZone.addEventListener('dragover', (e) => { e.preventDefault(); el.dropZone.classList.add('dragover'); });
+      el.dropZone.addEventListener('dragleave', () => { el.dropZone.classList.remove('dragover'); });
+      el.dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) processInstagramZipFile(e.dataTransfer.files[0]);
+      });
+
+      el.tabNotBackBtn.addEventListener('click', () => {
+        state.activeMainList = 'not_back';
+        renderAll();
+      });
+
+      el.tabMutualBtn.addEventListener('click', () => {
+        state.activeMainList = 'mutual';
+        renderAll();
+      });
+
+      el.searchInput.addEventListener('input', (e) => { state.searchQuery = e.target.value; renderAll(); });
+
+      el.filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          el.filterTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.filterMode = tab.dataset.filter;
+          renderAll();
+        });
+      });
+
+      el.sortSelect.addEventListener('change', (e) => { state.sortMode = e.target.value; renderAll(); });
+      el.exportCurrentCsvBtn.addEventListener('click', exportCurrentListCsv);
+      el.exportBothCsvBtn.addEventListener('click', exportBothListsCsv);
+      el.backupBtn.addEventListener('click', downloadBackup);
+      el.restoreInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) { restoreBackup(e.target.files[0]); e.target.value = ''; }
+      });
+      el.openBatchBtn.addEventListener('click', openFirstFiveBatch);
+      el.restoreHiddenBtn.addEventListener('click', () => {
+        state.hiddenDeletedMap = {};
+        saveHiddenDeletedMapToStorage();
+        renderAll();
+        showAlert('info', 'حساب‌های دیلیت‌شده حذف‌شده به لیست بازگردانده شدند.');
+      });
+      el.clearDataBtn.addEventListener('click', clearAllData);
+
+      loadFromStorage();
+    })();
+  </script>
+</body>
+</html>
